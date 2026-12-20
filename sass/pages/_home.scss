@@ -1,0 +1,297 @@
+/* ==========================================================================
+   صفحه اصلی سایت شهر قالپاق (Home Page Sections)
+   طراحی واکنش‌گرا، راست‌چین و بهینه‌سازی شده برای موبایل و تبلت
+   ========================================================================== */
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+/* --------------------------------------------------------------------------
+   سکشن درباره ما / معرفی قالپاق خودروها
+   -------------------------------------------------------------------------- */
+
+.section-about {
+  background-color: $color-grey-light-1;
+  padding: 25rem 0;
+  margin-top: -20vh;
+
+  // تنظیم ارتفاع در تبلت عمودی و موبایل
+  @include respond(tab-port) {
+    padding: 18rem 0 10rem 0;
+    margin-top: -15vh;
+  }
+
+  @include respond(phone) {
+    padding: 15rem 0 8rem 0;
+  }
+}
+/* --------------------------------------------------------------------------
+   سکشن شاخص‌ها و ظرفیت‌های عملیاتی (Stats Section - با شیب هماهنگ)
+   -------------------------------------------------------------------------- */
+.section-stats {
+  padding: 14rem 0 18rem 0;
+  margin-top: -10rem;
+  background-color: $color-white;
+  transform: skewY(-7deg);
+  position: relative;
+  z-index: 2;
+
+  // برگرداندن محتوای درونی به حالت افقی و کاملاً صاف
+  & > * {
+    transform: skewY(7deg);
+  }
+
+  @include respond(tab-port) {
+    padding: 10rem 0 14rem 0;
+    margin-top: -8rem;
+  }
+
+  @include respond(phone) {
+    padding: 8rem 0 12rem 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   استایل سکشن چرخه خدمات (پس‌زمینه روشن با شیب هماهنگ)
+   -------------------------------------------------------------------------- */
+.section-process {
+  position: relative;
+  isolation: isolate;
+  padding: 14rem 0 10rem;
+  margin-top: 4rem;
+  background: transparent;
+
+  // لایهٔ روشنِ مورب؛ محتوا را نمی‌چرخاند
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: $color-grey-light-1;
+    clip-path: polygon(0 8rem, 100% 0, 100% calc(100% - 8rem), 0 100%);
+  }
+
+  @include respond(tab-port) {
+    padding: 10rem 0 12rem;
+    margin-top: 4rem;
+
+    &::before {
+      clip-path: polygon(0 5rem, 100% 0, 100% calc(100% - 5rem), 0 100%);
+    }
+  }
+
+  @include respond(phone) {
+    padding: 8rem 0 10rem;
+
+    &::before {
+      clip-path: polygon(0 3rem, 100% 0, 100% calc(100% - 3rem), 0 100%);
+    }
+  }
+}
+
+.process-step {
+  background-color: $color-white;
+  padding: 3rem 2.2rem;
+  text-align: center;
+  border-radius: 4px;
+  box-shadow: 0 1.5rem 4rem rgba($color-black, 0.08);
+  border-top: 4px solid $color-primary;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  min-height: 28rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  &:hover {
+    transform: translateY(-1rem) scale(1.02);
+    box-shadow: 0 2rem 4.5rem rgba($color-black, 0.12);
+  }
+
+  &__number {
+    display: inline-block;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: $color-primary;
+    background: linear-gradient(
+      135deg,
+      $color-primary-light,
+      $color-primary-dark
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+  }
+
+  &__text {
+    font-size: 1.4rem;
+    line-height: 1.8;
+    color: $color-grey-dark;
+  }
+
+  @include respond(tab-port) {
+    min-height: auto;
+    margin-bottom: 3rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   سکشن ویژگی‌ها و مزایا (با فرم زاویه‌دار و شیب‌دار)
+   -------------------------------------------------------------------------- */
+.section-features {
+  padding: 20rem 0 15rem 0;
+  margin-top: 14rem;
+  background-color: $color-primary;
+  transform: skewY(-7deg);
+
+  // برگرداندن محتوای داخلی به حالت صاف
+  & > * {
+    transform: skewY(7deg);
+  }
+
+  // در تبلت عمودی و موبایل، ارتفاع بخش جمع‌وجورتر می‌شود
+  @include respond(tab-port) {
+    padding: 10rem 0;
+    margin-top: -8rem;
+  }
+
+  @include respond(phone) {
+    padding: 8rem 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   سکشن دسته‌بندی و خرید قالپاق‌ها (Tours / Products)
+   -------------------------------------------------------------------------- */
+.section-tours {
+  background-color: $color-grey-light-1;
+  padding: 25rem 0 15rem 0;
+  margin-top: -10rem;
+
+  // ==========================================================================
+  // سکشن محصولات (tours) - ریسپانسیو
+  // ==========================================================================
+
+  // کاهش فاصله‌های خالی عمودی برای جلوگیری از اسکرول خسته‌کننده در گوشی
+  @include respond(tab-port) {
+    padding: 15rem 0 10rem 0;
+    margin-top: -8rem;
+    // در تبلت و موبایل، کارت‌های محصول به‌صورت تک‌ستونه چیده می‌شوند.
+    .col-1-of-3 {
+      width: 100% !important;
+      margin-right: 0 !important;
+      margin-left: 0 !important;
+    }
+  }
+
+  @include respond(phone) {
+    padding: 12rem 0 8rem 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   سکشن نظرات و تجربیات مشتریان (Stories)
+   -------------------------------------------------------------------------- */
+.section-stories {
+  position: relative;
+  padding: 15rem 0;
+
+  // پس‌زمینه با لایه روشن شفاف برای افزایش چشم‌نواز خوانایی متون
+  background-image:
+    linear-gradient(
+      to right bottom,
+      rgba($color-white, 0.85),
+      rgba($color-white, 0.85)
+    ),
+    url("../img/exterior_cropped.png");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; // افکت پارالاکس و ثبات عکس در دسکتاپ
+
+  @include respond(tab-port) {
+    padding: 10rem 0;
+    background-attachment: scroll; // غیرفعال کردن fixed در موبایل به دلیل افت کارایی در مرورگر گوشی
+  }
+
+  @include respond(phone) {
+    padding: 8rem 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   سکشن مشاوره و سفارش قالپاق (Book / Consultation Section)
+   -------------------------------------------------------------------------- */
+.section-book {
+  padding: 15rem 0;
+  background-image: linear-gradient(
+    to right bottom,
+    $color-primary-light,
+    $color-primary-dark
+  );
+
+  @include respond(tab-port) {
+    padding: 10rem 0;
+  }
+
+  @include respond(phone) {
+    padding: 8rem 0;
+  }
+}
+
+.book {
+  background-image:
+    linear-gradient(
+      -105deg,
+      rgba($color-white, 0.9) 0%,
+      rgba($color-white, 0.9) 55%,
+      transparent 50%
+    ),
+    url("../img/lounge_cropped.png");
+  background-size: cover;
+  background-position: center;
+  border-radius: 3px;
+  box-shadow: 0 1.5rem 4rem rgba($color-black, 0.2);
+
+  // در تبلت افقی (tab-land) گرادیانت به جای ۵۰٪، ۶۵٪ از کادر را سفید می‌کند
+  @include respond(tab-land) {
+    background-image:
+      linear-gradient(
+        -105deg,
+        rgba($color-white, 0.9) 0%,
+        rgba($color-white, 0.9) 65%,
+        transparent 65%
+      ),
+      url("../img/hero.webp");
+  }
+
+  // در تبلت عمودی و موبایل، کل کادر سفید شفاف می‌شود تا متن کاملاً خوانا بماند
+  @include respond(tab-port) {
+    background-image:
+      linear-gradient(
+        to right,
+        rgba($color-white, 0.92) 0%,
+        rgba($color-white, 0.92) 100%
+      ),
+      url("../img/hero.webp");
+  }
+
+  // بخش درونی فرم سفارش
+  &__form {
+    width: 55%;
+    padding: 6rem;
+
+    @include respond(tab-land) {
+      width: 65%;
+    }
+
+    @include respond(tab-port) {
+      width: 100%;
+      padding: 4rem;
+    }
+
+    @include respond(phone) {
+      padding: 3rem 2rem;
+    }
+  }
+}

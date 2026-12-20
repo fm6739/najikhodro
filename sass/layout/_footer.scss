@@ -1,0 +1,327 @@
+// ==========================================================================
+// LAYOUT: FOOTER (پاورقی جامع و واکنش‌گرای شهر قالپاق)
+// ==========================================================================
+// شامل: لوگوی گرد، ستون‌های سه‌گانه، نقشه تعاملی، دکمه‌های بلد/نشان،
+// شبکه‌های اجتماعی و سیستم کاملاً سازگار با دو زبان (RTL / LTR).
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.footer {
+  background-color: $color-grey-dark-3;
+  padding: $spacing-xl $spacing-lg;
+  font-size: $font-size-small;
+  color: $color-grey-light-1;
+
+  @include respond(tab-port) {
+    padding: $spacing-lg 0;
+  }
+
+  @include respond(phone) {
+    padding: $spacing-md 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     ۱. لوگوی فوتر
+     ------------------------------------------------------------------------ */
+  &__logo-box {
+    text-align: center;
+    margin-bottom: $spacing-xl;
+
+    @include respond(tab-port) {
+      margin-bottom: $spacing-lg;
+    }
+
+    @include respond(phone) {
+      margin-bottom: $spacing-md;
+    }
+  }
+
+  &__logo {
+    width: 15rem;
+    height: auto;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 1rem 3rem rgba($color-black, 0.4);
+
+    @include respond(phone) {
+      width: 12rem;
+    }
+
+    &:hover {
+      transform: scale(1.08);
+      box-shadow: 0 1.5rem 4rem rgba($color-black, 0.6);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     ۲. عناوین و محتوای ستون‌های بالایی
+     ------------------------------------------------------------------------ */
+  &__heading {
+    font-size: $font-size-default;
+    color: $color-gold;
+    margin-bottom: $spacing-sm;
+    border-bottom: 1px solid $color-grey-dark-1;
+    padding-bottom: 0.8rem;
+    display: inline-block;
+
+    // برای انگلیسی letter-spacing فعال باشد، برای فارسی خاموش
+    &:lang(en) {
+      letter-spacing: 0.1rem;
+      text-transform: uppercase;
+    }
+  }
+
+  &__navigation,
+  &__contact,
+  &__about {
+    border-top: 1px solid $color-grey-dark-1;
+    padding-top: $spacing-sm;
+
+    @include respond(tab-port) {
+      text-align: center;
+      margin-bottom: $spacing-md;
+    }
+  }
+
+  &__list {
+    list-style: none;
+  }
+
+  &__item {
+    margin-bottom: 1rem;
+  }
+
+  &__link {
+    &:link,
+    &:visited {
+      color: $color-grey-light-1;
+      background-color: $color-grey-dark-3;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s ease;
+    }
+
+    &:hover,
+    &:active {
+      color: $color-gold;
+      box-shadow: 0 1rem 2rem rgba($color-black, 0.4);
+      transform: rotate(-4deg) scale(1.15);
+
+      &:lang(en) {
+        transform: rotate(4deg) scale(1.15);
+      }
+    }
+  }
+
+  &__text {
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    color: $color-grey-light-2;
+
+    span {
+      color: $color-gold;
+      font-weight: 700;
+    }
+  }
+
+  &__copyright {
+    line-height: 1.8;
+    color: $color-grey-light-2;
+    text-align: right; // پیش‌فرض راست‌چین فارسی
+
+    &:lang(en) {
+      text-align: left; // چپ‌چین انگلیسی
+    }
+
+    @include respond(tab-port) {
+      text-align: center;
+      margin-bottom: $spacing-md;
+    }
+
+    a {
+      color: $color-gold;
+      text-decoration: none;
+      transition: color 0.2s;
+
+      &:hover {
+        color: $color-gold-light;
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     ۳. ردیف تعاملی مستقل (نقشه + دکمه‌ها + سوشال)
+     ------------------------------------------------------------------------ */
+  &__interactive-row {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: $grid-width;
+    margin: $spacing-md auto 0;
+    padding-top: $spacing-md;
+    border-top: 1px solid $color-grey-dark-1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-md;
+
+    @include respond(tab-port) {
+      padding-right: $spacing-sm;
+      padding-left: $spacing-sm;
+    }
+
+    @include respond(phone) {
+      margin-top: $spacing-sm;
+      padding-right: $spacing-xs;
+      padding-left: $spacing-xs;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     ۴. نقشه تمام‌عرض
+     ------------------------------------------------------------------------ */
+  &__map-box {
+    width: 100%;
+  }
+
+  &__map-wrapper {
+    position: relative;
+    width: 100%;
+    height: 25rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba($color-primary, 0.4);
+    box-shadow: 0 1rem 2rem rgba($color-black, 0.3);
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: $color-primary;
+      box-shadow: 0 1.5rem 3rem rgba($color-black, 0.4);
+      transform: translateY(-2px);
+    }
+
+    @include respond(tab-port) {
+      height: 22rem;
+    }
+
+    @include respond(phone) {
+      height: 20rem;
+    }
+  }
+
+  &__map-iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: brightness(0.9) contrast(1.05);
+  }
+
+  /* ------------------------------------------------------------------------
+     ۵. دکمه‌های مسیریابی (نشان / بلد)
+     ------------------------------------------------------------------------ */
+  &__routing-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    width: 100%;
+    margin-top: $spacing-sm;
+  }
+
+  &__routing-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem 2rem;
+    min-width: 15rem;
+    font-size: $font-size-small;
+    font-family: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0.5rem 1rem rgba($color-black, 0.2);
+
+    &--neshan {
+      background-color: $color-neshan;
+      color: $color-white;
+
+      &:hover {
+        background-color: darken($color-neshan, 10%);
+        transform: translateY(-2px);
+        box-shadow: 0 0.8rem 1.5rem rgba($color-neshan, 0.3);
+      }
+    }
+
+    &--balad {
+      background-color: $color-balad;
+      color: $color-white;
+
+      &:hover {
+        background-color: darken($color-balad, 10%);
+        transform: translateY(-2px);
+        box-shadow: 0 0.8rem 1.5rem rgba($color-balad, 0.3);
+      }
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  &__routing-icon {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     ۶. شبکه‌های اجتماعی
+     ------------------------------------------------------------------------ */
+  &__socials {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    width: 100%;
+  }
+
+  &__social-link {
+    &:link,
+    &:visited {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.6rem 1.2rem;
+      min-width: 10rem;
+      color: $color-grey-light-2;
+      background-color: $color-grey-dark-2;
+      font-size: $font-size-small;
+      text-decoration: none;
+      border-radius: 0.5rem;
+      box-shadow: 0 0.5rem 1rem rgba($color-black, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    &:hover,
+    &:active {
+      color: $color-white;
+      background-color: $color-gold;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 1rem 2rem rgba($color-black, 0.4);
+
+      .footer__social-icon {
+        color: $color-white;
+      }
+    }
+  }
+
+  &__social-icon {
+    width: 1.8rem;
+    height: 1.8rem;
+    flex-shrink: 0;
+    color: $color-gold;
+    transition: color 0.3s ease;
+  }
+}

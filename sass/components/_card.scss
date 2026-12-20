@@ -1,0 +1,286 @@
+// ==========================================================================
+// COMPONENT: CARD (کارت‌های معرفی محصولات / قالپاق‌ها)
+// ==========================================================================
+// شامل: استایل کارت‌های چرخان سه‌بعدی، وضعیت‌های front و back، مدیریت ریسپانسیو
+// و حالت مخصوص دستگاه‌های لمسی بدون قابلیت hover طبق استانداردهای پیشرفته جوناس.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.card {
+  // کارایی سه‌بعدی (3D perspective)
+  perspective: 150rem;
+  -moz-perspective: 150rem;
+  position: relative;
+  height: 60rem;
+
+  &__side {
+    height: 60rem;
+    transition: all $card-transition ease;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: $border-radius-medium;
+    overflow: hidden;
+    box-shadow: 0 1.5rem 4rem rgba($color-black, 0.15);
+
+    &--front {
+      background-color: $color-white;
+    }
+
+    &--back {
+      transform: rotateY(-180deg);
+
+      &-1 {
+        background-image: linear-gradient(
+          to right bottom,
+          $color-primary-light,
+          $color-primary-dark
+        );
+      }
+
+      &-2 {
+        background-image: linear-gradient(
+          to right bottom,
+          $color-gold-light,
+          $color-gold-dark
+        );
+      }
+
+      &-3 {
+        background-image: linear-gradient(
+          to right bottom,
+          $color-grey-dark-2,
+          $color-grey-dark-3
+        );
+      }
+    }
+  }
+
+  // انیمیشن چرخش هنگام هاور
+  &:hover &__side--front {
+    transform: rotateY(180deg);
+  }
+
+  &:hover &__side--back {
+    transform: rotateY(0);
+  }
+
+  // بخش تصویر بالای کارت
+  &__picture {
+    background-size: cover;
+    height: 23rem;
+    background-blend-mode: screen;
+    -webkit-clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+
+    &--1 {
+      background-image:
+        linear-gradient(
+          to right bottom,
+          rgba($color-secondary-light, 0.8),
+          rgba($color-primary, 0.9)
+        ),
+        url(../img/workshop_cropped.png);
+    }
+
+    &--2 {
+      background-image:
+        linear-gradient(
+          to right bottom,
+          rgba($color-gold-light, 0.85),
+          rgba($color-gold-dark, 0.9)
+        ),
+        url(../img/exterior_cropped.png);
+    }
+
+    &--3 {
+      background-image:
+        linear-gradient(
+          to right bottom,
+          rgba($color-primary-light, 0.8),
+          rgba($color-primary-dark, 0.9)
+        ),
+        url(../img/reception_cropped.png);
+    }
+  }
+
+  // تیتر روی تصویر کارت
+  &__heading {
+    font-size: $font-size-large;
+    font-weight: $font-weight-light;
+    text-align: right;
+    color: $color-white;
+    position: absolute;
+    top: 12rem;
+    right: $spacing-sm;
+    width: 70%;
+  }
+
+  &__heading-span {
+    padding: $spacing-xs 1.5rem;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+
+    &--1 {
+      background-image: linear-gradient(
+        to right bottom,
+        rgba($color-primary-light, 0.85),
+        rgba($color-primary-dark, 0.85)
+      );
+    }
+    &--2 {
+      background-image: linear-gradient(
+        to right bottom,
+        rgba($color-gold-light, 0.85),
+        rgba($color-gold-dark, 0.85)
+      );
+    }
+    &--3 {
+      background-image: linear-gradient(
+        to right bottom,
+        rgba($color-grey-dark-2, 0.85),
+        rgba($color-grey-dark-3, 0.85)
+      );
+    }
+  }
+
+  // لیست مشخصات کارت
+  &__details {
+    padding: $spacing-xs;
+
+    ul {
+      list-style: none;
+      width: 80%;
+      margin: 0 auto;
+
+      li {
+        text-align: center;
+        font-size: $font-size-small;
+        padding: $spacing-xs;
+        color: $color-grey-dark-3;
+
+        &:not(:last-child) {
+          border-bottom: 1px solid $color-grey-light-2;
+        }
+      }
+    }
+  }
+
+  // پشت کارت (بخش قیمت و دکمه خرید)
+  &__cta {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    text-align: center;
+  }
+
+  &__price-box {
+    text-align: center;
+    color: $color-white;
+    margin-bottom: $spacing-xl;
+  }
+
+  &__price-only {
+    font-size: $font-size-small;
+
+    &:lang(en) {
+      text-transform: uppercase;
+    }
+  }
+
+  &__price-value {
+    font-size: $font-size-huge;
+    font-weight: $font-weight-light;
+    margin: $spacing-xs 0;
+  }
+
+  // ==========================================================================
+  // حالت واکنش‌گرا (ریسپانسیو تبلت و موبایل یا صفحات لمسی بدون هاور)
+  // ==========================================================================
+  @media only screen and (max-width: 56.25em), only screen and (hover: none) {
+    height: auto;
+    border-radius: $border-radius-medium;
+    background-color: $color-white;
+    box-shadow: 0 1.5rem 4rem rgba($color-black, 0.15);
+
+    &__side {
+      height: auto;
+      position: relative;
+      box-shadow: none;
+
+      &--back {
+        transform: rotateY(0);
+        -webkit-clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+        clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+        margin-top: -$spacing-md;
+        border-bottom-left-radius: $border-radius-medium;
+        border-bottom-right-radius: $border-radius-medium;
+      }
+    }
+
+    &:hover &__side--front {
+      transform: rotateY(0);
+    }
+
+    &__picture {
+      height: 30rem;
+      background-position: center;
+    }
+
+    &__heading {
+      font-size: $font-size-large;
+      width: 60%;
+    }
+
+    &__details {
+      padding: 2.5rem $spacing-lg;
+
+      ul {
+        width: 90%;
+
+        li {
+          font-size: $font-size-medium;
+          padding: 1.5rem;
+        }
+      }
+    }
+
+    &__cta {
+      position: relative;
+      top: 0;
+      left: 0;
+      transform: translate(0);
+      width: 100%;
+      padding: $spacing-lg;
+      text-align: center;
+    }
+
+    &__price-box {
+      margin-bottom: $spacing-md;
+    }
+
+    &__price-value {
+      font-size: $font-size-huge;
+    }
+    // بزرگ کردن متن‌های بالا و پایین قیمت برای هماهنگی با قیمت اصلی
+    &__price-only {
+      font-size: 1.8rem; // افزایش سایز متن "شروع قیمت از"
+    }
+
+    &__price-value {
+      font-size: 4.5rem;
+    }
+
+    // بزرگ کردن متن "تومان (دست ۴ عددی)"
+    &__price-text {
+      font-size: 1.8rem;
+    }
+  }
+}

@@ -1,0 +1,192 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+/* =========================================
+   SECTION GALLERY (کارت‌های محصول فروشگاهی)
+   ========================================= */
+.section-gallery {
+  padding: $spacing-xxl 0;
+  background-color: $color-gallery-bg;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-md;
+  max-width: $grid-width;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+
+  @include respond(tab-port) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-sm;
+    padding: 0 $spacing-sm;
+  }
+
+  @include respond(phone) {
+    grid-template-columns: 1fr;
+    gap: $spacing-sm;
+    padding: 0 $spacing-sm;
+  }
+}
+
+/* ---------- کارت محصول (Product Card) ---------- */
+.product-card {
+  position: relative;
+  border-radius: $border-radius-medium;
+  background-color: $color-grey-light-1;
+  overflow: hidden;
+  box-shadow: 0 1.5rem 3rem rgba($color-black, 0.1);
+  transition:
+    transform $transition-medium ease,
+    box-shadow $transition-medium ease;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-0.6rem);
+    box-shadow: 0 2.5rem 5rem rgba($color-black, 0.2);
+  }
+
+  // ۱. تنظیمات بج‌ها (طرح دیجی‌کالایی)
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem 1rem;
+    border-radius: $border-radius-round;
+    font-size: 1.5rem; // درشت و خوانا
+    font-weight: 700; // وزن سنگین برای اعداد
+    color: $color-white;
+    box-shadow: 0 0.4rem 0.8rem rgba($color-black, 0.2);
+    white-space: nowrap;
+    direction: ltr; // برای نمایش صحیح درصد کنار عدد
+
+    &--sale {
+      background-color: $color-danger;
+    }
+
+    &--hot {
+      background-color: #f39c12;
+      font-size: 1.3rem; // متن "پرفروش" کمی ظریف‌تر از عدد درصد باشد
+    }
+  }
+
+  // قاب و تصویر محصول
+  &__img-box {
+    position: relative;
+    width: 100%;
+    height: 26rem;
+    overflow: hidden;
+    background-color: $color-grey-light-2;
+
+    @include respond(phone) {
+      height: 22rem;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    padding: $spacing-xs;
+    transition: transform $transition-slow ease;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+  }
+
+  &__details {
+    padding: $spacing-xs $spacing-xs $spacing-md;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+    flex: 1;
+  }
+
+  &__title {
+    font-size: $font-size-medium;
+    font-weight: $font-weight-bold;
+    color: $color-grey-dark-1;
+    line-height: 1.3;
+  }
+
+  &__subtitle {
+    font-size: $font-size-small;
+    color: $color-grey-dark-2;
+    line-height: 1.5;
+  }
+  // ۲. مدیریت قیمت‌ها
+  // قاب قیمت‌ها؛ ارتفاع ثابت برای هم‌ترازی هر سه کارت
+  &__price-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.6rem;
+
+    // فاصله را از gap در product-card__details می‌گیریم
+    margin: 0;
+    min-height: 5.5rem;
+  }
+
+  // قیمت قبلی
+  &__price-old {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: $color-grey-dark-2;
+    text-decoration: line-through;
+    opacity: 0.95;
+    white-space: nowrap;
+  }
+
+  // قیمت فعلی
+  &__price-current {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: $color-primary-dark;
+    white-space: nowrap;
+  }
+
+  // واحد پول
+  &__currency {
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: $color-grey-dark-2;
+    white-space: nowrap;
+
+    &--old {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: inherit;
+      text-decoration: inherit;
+    }
+  }
+
+  // کارت بدون تخفیف، همچنان ارتفاع یکسانی با بقیه داشته باشد
+  &__price-box--without-discount {
+    justify-content: center;
+  }
+
+  &__btn {
+    margin-top: $spacing-xxs;
+    text-align: center;
+    width: 100%;
+
+    // اضافه کردن این خط برای اورراید کردن پدینگ عمومی دکمه در اینجا
+    padding: 1.2rem 2rem !important;
+    font-size: 1.4rem; // کمی ظریف‌تر
+  }
+}

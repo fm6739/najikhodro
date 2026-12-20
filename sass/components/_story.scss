@@ -1,0 +1,115 @@
+// ==========================================================================
+// COMPONENT: STORY / TESTIMONIALS (کارت‌های نظرات مشتریان)
+// ==========================================================================
+// شامل: کادرهای مورب سه‌بعدی (skew)، تصویر دایره‌ای شناور با تکنیک shape-outside،
+// افکت‌های هاور کپشن و تصویر، و تنظیمات ریسپانسیو اختصاصی برای تبلت و موبایل.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.story {
+  width: 75%;
+  margin: 0 auto;
+  box-shadow: 0 3rem 6rem rgba($color-black, 0.14);
+  background-color: rgba($color-white, 0.6);
+  border-radius: $border-radius-small;
+  padding: $spacing-xl;
+  padding-right: 9rem; // فاصله از دایره شناور در دسکتاپ
+  font-size: $font-size-default;
+  transform: skewX(12deg); // کج شدن کل کادر مستطیل
+
+  // ریسپانسیو در تبلت عمودی
+  @include respond(tab-port) {
+    width: 100%;
+    padding: $spacing-lg;
+    padding-right: 7rem;
+    transform: skewX(0); // حذف کجی در تبلت
+  }
+
+  // ریسپانسیو در موبایل (زیر 600 پیکسل و نمایشگرهای باریک)
+  @include respond(phone) {
+    transform: skewX(0);
+    padding: $spacing-md;
+    padding-right: $spacing-md;
+  }
+
+  &__shape {
+    width: 15rem;
+    height: 15rem;
+    float: right; // شناور شدن دایره در سمت راست
+    -webkit-shape-outside: circle(50% at 50% 50%);
+    shape-outside: circle(50% at 50% 50%); // متن دور این دایره می‌پیچد
+    -webkit-clip-path: circle(50% at 50% 50%);
+    clip-path: circle(50% at 50% 50%); // برش عکس به شکل دایره
+    transform: translateX(3rem) skewX(-12deg); // خنثی کردن کجی در دسکتاپ
+    position: relative;
+    overflow: hidden;
+
+    @include respond(tab-port) {
+      transform: translateX(3rem) skewX(0);
+    }
+
+    // در موبایل شناوری حذف شده و عکس در مرکز قرار می‌گیرد
+    @include respond(phone) {
+      float: none;
+      margin: 0 auto $spacing-sm auto;
+      transform: translateX(0) skewX(0);
+    }
+  }
+
+  &__img {
+    height: 100%;
+    transform: translateX(-4rem) scale(1.4);
+    backface-visibility: hidden;
+    transition: all $transition-medium ease;
+    will-change: transform, filter;
+  }
+
+  &__text {
+    transform: skewX(-12deg); // خنثی کردن کجی برای خوانا ماندن متن
+
+    @include respond(tab-port) {
+      transform: skewX(0);
+    }
+
+    // در موبایل متن مرتب و در مرکز قرار می‌گیرد
+    @include respond(phone) {
+      transform: skewX(0);
+      text-align: center;
+    }
+  }
+
+  &__caption {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 20%);
+    color: $color-white;
+    font-size: $font-size-default;
+    text-align: center;
+    opacity: 0;
+    transition: all $transition-medium ease;
+    backface-visibility: hidden;
+
+    // پشتیبانی چندزبانه برای حروف بزرگ و فاصله حروف
+    &:lang(en) {
+      text-transform: uppercase;
+      letter-spacing: 0.1rem;
+    }
+
+    &:lang(fa) {
+      text-transform: none;
+      letter-spacing: normal;
+    }
+  }
+
+  // افکت هاور روی کارت نظر مشتری
+  &:hover &__caption {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  &:hover &__img {
+    transform: translateX(-4rem) scale(1);
+    filter: blur(3px) brightness(80%);
+  }
+}

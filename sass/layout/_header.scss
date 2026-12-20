@@ -1,0 +1,138 @@
+// ==========================================================================
+// LAYOUT: HEADER (سربرگ اصلی سایت شهر قالپاق)
+// ==========================================================================
+// شامل: گرادینت سبز اختصاصی برند، برش زاویه‌دار (Clip-Path) ریسپانسیو،
+// تنظیم جایگاه لوگو متناسب با RTL/LTR و ترازبندی دقیق متن و دکمه کال‌تو‌اکشن.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.header {
+  height: 85vh;
+  background-image:
+    linear-gradient(
+      to right bottom,
+      rgba($color-primary-light, 0.75),
+      rgba($color-primary-dark, 0.8)
+    ),
+    url(../img/hero-naji.png);
+  background-size: cover;
+  background-position: 85% center; // در دسکتاپ فوکوس می‌ره روی ماشین و ساختمان
+  position: relative;
+
+  // بهینه‌سازی کیفیت برای نمایشگرهای با تراکم پیکسلی بالا (رتینا)
+  @media only screen and (min-resolution: 192dpi) and (min-width: 37.5em),
+    only screen and (-webkit-min-device-pixel-ratio: 2) and (min-width: 37.5em) {
+    background-image:
+      linear-gradient(
+        to right bottom,
+        rgba($color-primary-light, 0.75),
+        rgba($color-primary-dark, 0.8)
+      ),
+      url(../img/hero-naji.png);
+  }
+
+  // ------------------------------------------------------------------------
+  // ۱. برش زاویه‌دار پایین هدر
+  // ------------------------------------------------------------------------
+  @supports (clip-path: polygon(0 0)) or (-webkit-clip-path: polygon(0 0)) {
+    -webkit-clip-path: polygon(0 0, 100% 0, 100% 75vh, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 75vh, 0 100%);
+    height: 95vh;
+  }
+
+  @include respond(tab-port) {
+    -webkit-clip-path: polygon(0 0, 100% 0, 100% 82vh, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 82vh, 0 100%);
+    // گرادیانت شفاف‌تر تا تصویر در تبلت گم نشود
+    background-image:
+      linear-gradient(
+        to right bottom,
+        rgba($color-primary-light, 0.65),
+        rgba($color-primary-dark, 0.7)
+      ),
+      url(../img/hero-naji.png);
+    background-position: 80% center; // کادر تبلت روی بخش خودرو متمرکز می‌شود
+  }
+
+  @include respond(phone) {
+    -webkit-clip-path: polygon(0 0, 100% 0, 100% 86vh, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 86vh, 0 100%);
+    // در موبایل کادر باریک است؛ تمرکز روی بخش پایینی و ماشین
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba($color-primary-light, 0.6),
+        rgba($color-primary-dark, 0.75)
+      ),
+      url(../img/hero-naji.png);
+    background-position: 85% bottom;
+  }
+
+  // ------------------------------------------------------------------------
+  // ۲. جعبه نگهدارنده لوگو
+  // ----------------------------------------
+  &__logo-box {
+    position: absolute;
+    top: $spacing-lg;
+    right: $spacing-lg; // پیش‌فرض فارسی (راست‌چین)
+
+    &:lang(en) {
+      right: auto;
+      left: $spacing-lg;
+    }
+
+    @include respond(tab-port) {
+      top: $spacing-md;
+      right: $spacing-md;
+
+      &:lang(en) {
+        right: auto;
+        left: $spacing-md;
+      }
+    }
+
+    @include respond(phone) {
+      top: $spacing-sm;
+      right: $spacing-sm;
+
+      &:lang(en) {
+        right: auto;
+        left: $spacing-sm;
+      }
+    }
+  }
+
+  // اندازه خود تصویر لوگو
+  &__logo {
+    width: 15rem;
+    height: auto;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 1rem 3rem rgba($color-black, 0.4);
+
+    @include respond(phone) {
+      width: 12rem;
+    }
+
+    &:hover {
+      transform: scale(1.08);
+      box-shadow: 0 1.5rem 4rem rgba($color-black, 0.6);
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // ۳. باکس عنوان مرکزی و دکمه کال‌تو‌اکشن
+  // ------------------------------------------------------------------------
+  &__text-box {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+
+    @include respond(phone) {
+      top: 48%;
+    }
+  }
+}

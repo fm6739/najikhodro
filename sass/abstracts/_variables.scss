@@ -1,0 +1,129 @@
+// ==========================================================================
+// 1. COLOR SYSTEM (پالت رنگ‌های اصلی، فرعی و هویت سازمانی ناجی خودرو)
+// ==========================================================================
+
+// --- رنگ‌های اصلی برند (سبز-آبی نفتی مقتدر شرکتی - متناسب با هویت بصری مجتمع) ---
+$color-primary: #14525b; // سبز-آبی نفتی عمیق سازمانی (رنگ اصلی)
+$color-primary-light: #207a87; // طیف روشن‌تر (گرادیانت‌ها و هاور)
+$color-primary-dark: #0d383e; // طیف بسیار تیره و رسمی
+
+$color-danger: #e53935; // رنگ هشدار، امداد فوری و خطاها
+
+// --- رنگ هوشمندسازی و اکوسیستم (فیروزه‌ای متالیک و های‌تک هماهنگ) ---
+$color-secondary-light: #00adb5; // فیروزه‌ای مدرن و انرژی‌بخش
+$color-secondary-dark: #114652; // فیروزه‌ای تیره و تکنولوژیک
+
+// --- رنگ قیمت و شاخص‌های مالی ---
+$color-price: $color-primary; // رنگ شاخص‌ها و ارقام
+$color-discount: $color-danger;
+
+// --- رنگ‌های ثانویه و پرستیژ مدیریتی (طیف طلایی گرم و متالیک سازمانی) ---
+$color-gold: #d39d43; // طلایی متالیک نما و آکسان‌ها
+$color-gold-light: #e6b35c; // طلایی روشن‌تر
+$color-gold-dark: #b07f2e; // طلایی عمیق
+$color-accent: #d39d43; // رنگ تأکیدی ویژه جلسات و نشان‌ها
+
+// --- رنگ‌های خنثی و خاکستری روشن (بک‌گراند بخش‌های مینیمال) ---
+$color-grey-light-1: #f8fafc; // پس‌زمینه اسلایدها و بخش‌های روشن
+$color-grey-light-2: #f1f5f9; // بوردرها و کارت‌های روشن
+
+// --- رنگ‌های خنثی و خاکستری تیره (متون، ساب‌تایتل‌ها و آیکون‌ها) ---
+$color-grey-dark: #64748b; // رنگ توضیحات فرعی
+$color-grey-dark-1: #475569;
+$color-grey-dark-2: #94a3b8;
+$color-grey-dark-3: #1e293b; // متن‌های اصلی و پرکنتراست
+
+// --- رنگ پس‌زمینه کارت‌ها و اینفوگرافیک‌ها (خاکستری-آبی بسیار ملایم مدیریتی) ---
+$color-gallery-bg: #f0f4f8;
+
+// --- رنگ‌های خالص پایه ---
+$color-white: #ffffff;
+$color-black: #000000;
+
+// --- رنگ‌های پلتفرم‌ها و مسیریاب‌ها ---
+$color-balad: #00a693;
+$color-neshan: #2b78e4;
+$color-rubika-start: #782bfb;
+$color-rubika-end: #00b0ff;
+
+// ==========================================================================
+// 2. GRID & LAYOUT (تنظیمات ساختار شبکه و فاصله‌ها)
+// ==========================================================================
+
+$grid-width: 114rem;
+$gutter-vertical: 8rem;
+$gutter-vertical-small: 6rem;
+$gutter-horizontal: 6rem;
+
+// ==========================================
+// SPACING SCALE (سیستم جامع فاصله‌گذاری)
+// ==========================================
+$spacing-xxs: 0.5rem;
+$spacing-xs: 1rem;
+$spacing-sm: 2rem;
+$spacing-md: 3rem;
+$spacing-lg: 4rem;
+$spacing-xl: 6rem;
+$spacing-xxl: 8rem;
+
+// ==========================================================================
+// 3. TYPOGRAPHY SYSTEM (سیستم تایپوگرافی و مقیاس متون)
+// ==========================================================================
+
+// --- اندازه‌های قلم (Font Sizes) ---
+$font-size-tiny: 1.2rem; // برچسب‌های ریز، کپی‌رایت فوتر
+$font-size-small: 1.4rem; // زیرنویس‌ها، مدال‌ها، برچسب‌های چشم‌انداز
+$font-size-default: 1.6rem; // متن اصلی پاراگراف‌ها
+$default-font-size: 1.6rem; // برای سازگاری کامل با استایل‌های پایه دوره ناتورز
+$font-size-medium: 1.8rem; // تیتر کارت‌های خدمات و ویژگی‌ها
+$font-size-large: 2.2rem; // عناوین فرعی و سربرگ‌ها
+$font-size-product-price: 2.4rem;
+$font-size-heading-secondary: 3.6rem; // تیتر ۵ بخش اصلی
+$font-size-huge: 4.5rem;
+$font-size-hero-title: 5.8rem; // عنوان بزرگ اسلاید آغازین
+
+// --- وزن‌های استاندارد قلم (Font Weights) ---
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+$font-weight-hero-title: 800;
+$font-weight-black: 900;
+
+// ==========================================================================
+// 4. MULTI-LANGUAGE / i18n (تایپوگرافی تفکیکی فارسی و انگلیسی)
+// ==========================================================================
+
+// --- ارتفاع خط (Line Heights) ---
+$line-height-body-fa: 1.8;
+$line-height-heading-fa: 1.35;
+$line-height-tabport-fa: 1.7;
+
+// انگلیسی: فشرده‌تر
+$line-height-body-en: 1.6;
+$line-height-heading-en: 1.15;
+
+// --- تنظیمات مورفولوژیک تیترها ---
+$ls-heading-en: 0.1rem;
+$transform-heading-en: uppercase;
+
+$ls-heading-fa: normal;
+$transform-heading-fa: none;
+
+// ==========================================================================
+// 5. UI COMPONENTS UTILITIES (جزئیات طراحی المان‌ها)
+// ==========================================================================
+
+// --- انحنای گوشه‌ها (Border Radius) ---
+$border-radius-small: 4px;
+$border-radius-round: 100px; // دکمه‌های کپسولی شکیل
+$border-radius-medium: 8px; // کارت‌های مدرن مدیریتی
+$border-radius-circle: 50%;
+
+// --- ترانزیشن استاندارد ---
+$default-transition: all 0.25s ease;
+$card-transition: 0.8s;
+$transition-slow: 0.8s;
+$transition-btn-modifier: 0.3s;
+$transition-medium: 0.5s;
+$transition-fast: 0.2s;
